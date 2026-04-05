@@ -1,36 +1,157 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AuthNextJS
+
+A full-stack authentication app built with Next.js App Router, MongoDB, JWT cookies, and Mailtrap email flows.
+
+This project includes:
+
+- user signup
+- email verification
+- login and logout
+- protected profile route
+- forgot password email flow
+- password reset with token
+
+## Tech Stack
+
+- Next.js 16
+- React 19
+- TypeScript
+- MongoDB with Mongoose
+- JWT
+- bcryptjs
+- Nodemailer
+- Mailtrap
+- Tailwind CSS
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Create your environment file
+
+Create a file named `.env` in the project root and add the following variables:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+TOKEN_SECRET=your_super_secret_jwt_key
+MAILTRAP_USER=your_mailtrap_username
+MAILTRAP_PASSWORD=your_mailtrap_password
+DOMAIN=http://localhost:3000
+```
+
+### Environment Variables
+
+- `MONGO_URI`: MongoDB connection string used by Mongoose
+- `TOKEN_SECRET`: secret key used to sign and verify JWT tokens
+- `MAILTRAP_USER`: Mailtrap SMTP username
+- `MAILTRAP_PASSWORD`: Mailtrap SMTP password
+- `DOMAIN`: base app URL used in verification and reset email links
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
 
-## Learn More
+## Authentication Flow
 
-To learn more about Next.js, take a look at the following resources:
+### Signup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When a user signs up:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- the password is hashed with `bcryptjs`
+- the user is stored in MongoDB
+- a verification email is sent through Mailtrap
 
-## Deploy on Vercel
+### Email Verification
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The app stores a verification token and expiry in the user document.  
+When the user opens the verification link, the account is marked as verified.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Login
+
+When login succeeds:
+
+- the app creates a JWT
+- the JWT is stored in an HTTP-only cookie named `token`
+- protected routes can then access the logged-in user
+
+### Forgot Password
+
+When a user requests a password reset:
+
+- a reset token is generated and saved to the database
+- a reset email is sent using Mailtrap
+- the user can set a new password from the reset page
+
+## App Routes
+
+### Pages
+
+- `/`
+- `/signup`
+- `/login`
+- `/profile`
+- `/forgotpassword`
+- `/verifymail`
+- `/resetpassword`
+
+### API Routes
+
+- `POST /api/users/signup`
+- `POST /api/users/login`
+- `GET /api/users/logout`
+- `GET /api/users/me`
+- `POST /api/users/verifymail`
+- `POST /api/users/forgotPasswordMail`
+- `POST /api/users/resetpassword`
+
+## Notes
+
+- MongoDB must be reachable before the app can use the auth routes.
+- Mail delivery is configured for Mailtrap SMTP in `helpers/mailer.ts`.
+- Auth protection is handled with the JWT cookie and the route guard in `proxy.ts`.
+
+## Project Structure
+
+```text
+app/
+  api/users/
+  login/
+  signup/
+  profile/
+  forgotpassword/
+  resetpassword/
+  verifymail/
+db/
+helpers/
+models/
+```
+
+## Connect With Me
+
+Built by VikramAditya Gorai.
+
+- Portfolio: [vikramadityagorai.com](https://vikramadityagorai.com)
+- LinkedIn: [munmun-gorai](https://www.linkedin.com/in/munmun-gorai-b494b2294)
+- X: [Vikram_Aditya_G](https://x.com/Vikram_Aditya_G)
+- Google Developer Profile: [Vikramaditya01](https://g.dev/Vikramaditya01)
+
+## License
+
+This project is for learning and development use.
