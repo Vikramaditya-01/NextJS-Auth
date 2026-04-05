@@ -70,6 +70,9 @@ export default function LoginPage() {
         {/* {buttonDisabled ? "No login" : "Login"} */}
         Login
       </button>
+      <Link href="/forgotpassword" className="mb-2 text-blue-600">
+        Forgot password?
+      </Link>
       <Link href="/signup">Visit Signup page</Link>
     </div>
   );
