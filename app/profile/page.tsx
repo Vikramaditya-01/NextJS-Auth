@@ -33,30 +33,36 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1>Profile</h1>
-      <hr />
-      <p>This is the profile page.</p>
-      <h2 className="p-3 rounded-2xl bg-gray-700 mt-4">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-slate-100 via-white to-slate-50 px-4 py-10">
+      <div className="w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Profile</h1>
+        <p className="mt-2 text-slate-600">This is the profile page.</p>
+
+        <h2 className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3 text-center text-sm text-slate-700">
         {data === "nothing" ? (
           "nothing"
         ) : (
-          <Link href={`/profile/${data}`}>{data}</Link>
+          <Link href={`/profile/${data}`} className="font-medium text-slate-900 underline underline-offset-4">
+            {data}
+          </Link>
         )}
-      </h2>
-      <hr />
-      <button
-        onClick={logout}
-        className="bg-red-500 text-white px-4 py-2 rounded-2xl mt-4 hover:bg-red-600 transition duration-300 cursor-pointer"
-      >
-        Logout
-      </button>
-      <button
-        onClick={getUserDetails}
-        className="bg-purple-500 text-white px-4 py-2 rounded-2xl mt-4 hover:bg-purple-600 transition duration-300 cursor-pointer"
-      >
-        Get User Details
-      </button>
+        </h2>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <button
+            onClick={logout}
+            className="rounded-xl bg-red-600 px-4 py-2.5 font-medium text-white transition hover:bg-red-700"
+          >
+            Logout
+          </button>
+          <button
+            onClick={getUserDetails}
+            className="rounded-xl bg-slate-900 px-4 py-2.5 font-medium text-white transition hover:bg-slate-800"
+          >
+            Get User Details
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

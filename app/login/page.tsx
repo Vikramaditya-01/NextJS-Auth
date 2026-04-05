@@ -41,22 +41,31 @@ export default function LoginPage() {
   }, [user]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1>{loding ? "Loading..." : "Login"}</h1>
-      <hr />
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-slate-100 via-white to-slate-50 px-4 py-10">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
+        <div className="mb-6 text-center">
+          <h1 className="text-2xl font-semibold text-slate-900">
+            {loding ? "Loading..." : "Welcome back"}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">Sign in to continue to your account.</p>
+        </div>
 
-      <label htmlFor="email">email</label>
+        <label htmlFor="email" className="mb-2 block text-sm font-medium text-slate-700">
+          Email
+        </label>
       <input
-        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black bg-amber-100"
+        className="mb-4 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-slate-900 outline-none transition focus:border-slate-500 focus:bg-white focus:ring-2 focus:ring-slate-200"
         id="email"
         placeholder="email"
         type="text"
         value={user.email}
         onChange={(e) => setUser({ ...user, email: e.target.value })}
       />
-      <label htmlFor="password">password</label>
+        <label htmlFor="password" className="mb-2 block text-sm font-medium text-slate-700">
+          Password
+        </label>
       <input
-        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black bg-amber-100"
+        className="mb-5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-slate-900 outline-none transition focus:border-slate-500 focus:bg-white focus:ring-2 focus:ring-slate-200"
         id="password"
         type="password"
         placeholder="password"
@@ -65,15 +74,24 @@ export default function LoginPage() {
       />
       <button
         onClick={onLogin}
-        className="p-2 border border-gray-300 rounded-lg mb-4 focus:outline-none focus:border-gray-600 text-black bg-amber-100 disabled:bg-gray-300 disabled:cursor-not-allowed"
+        className="mb-5 w-full rounded-xl bg-slate-900 px-4 py-2.5 font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
       >
         {/* {buttonDisabled ? "No login" : "Login"} */}
         Login
       </button>
-      <Link href="/forgotpassword" className="mb-2 text-blue-600">
-        Forgot password?
-      </Link>
-      <Link href="/signup">Visit Signup page</Link>
+
+        <div className="space-y-2 text-center text-sm">
+          <Link href="/forgotpassword" className="font-medium text-slate-700 underline underline-offset-4">
+            Forgot password?
+          </Link>
+          <p className="text-slate-500">
+            New here?{" "}
+            <Link href="/signup" className="font-medium text-slate-800 underline underline-offset-4">
+              Create an account
+            </Link>
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
